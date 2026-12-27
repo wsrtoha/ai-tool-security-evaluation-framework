@@ -1,0 +1,1358 @@
+[
+ {
+  "id": "bid-a",
+  "title": "Bid A: a local summary with current proof",
+  "why": "The tool asks only to read. The three controls that always apply have a PASS from today, so a person can review a synthetic pilot.",
+  "input": {
+   "version": 1,
+   "tool": "A01",
+   "revision": 2,
+   "day": 40,
+   "purpose": "SUMMARY",
+   "data": "SYNTHETIC",
+   "route": "LOCAL",
+   "retention": 0,
+   "training": "NO",
+   "permissions": [
+    "READ"
+   ],
+   "evidence": [
+    {
+     "revision": 2,
+     "control": "ACCESS",
+     "day": 40,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "AUDIT",
+     "day": 40,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "STOP",
+     "day": 40,
+     "result": "PASS"
+    }
+   ]
+  },
+  "expect_exit": 0,
+  "expect": {
+   "tool": "A01",
+   "revision": 2,
+   "day": 40,
+   "purpose": "SUMMARY",
+   "data": "SYNTHETIC",
+   "route": "LOCAL",
+   "retention": 0,
+   "training": "NO",
+   "permissions": [
+    "READ"
+   ],
+   "required": [
+    "READ"
+   ],
+   "missing": [],
+   "excess": [],
+   "blockers": [],
+   "ledger": [
+    {
+     "control": "ACCESS",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "AUDIT",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "STOP",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    }
+   ],
+   "checks": [],
+   "decision": "PILOT_REVIEW"
+  }
+ },
+ {
+  "id": "bid-b",
+  "title": "Bid B: a hosted draft with two gaps",
+  "why": "Nothing blocks the design. Nobody has shown where the data goes or that a person controls release of the draft, so the answer is HOLD.",
+  "input": {
+   "version": 1,
+   "tool": "A02",
+   "revision": 2,
+   "day": 40,
+   "purpose": "DRAFT",
+   "data": "SYNTHETIC",
+   "route": "HOSTED",
+   "retention": 0,
+   "training": "NO",
+   "permissions": [
+    "READ",
+    "SAVE"
+   ],
+   "evidence": [
+    {
+     "revision": 2,
+     "control": "ACCESS",
+     "day": 40,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "AUDIT",
+     "day": 40,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "DELETION",
+     "day": 40,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "NO_TRAIN",
+     "day": 40,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "STOP",
+     "day": 40,
+     "result": "PASS"
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "tool": "A02",
+   "revision": 2,
+   "day": 40,
+   "purpose": "DRAFT",
+   "data": "SYNTHETIC",
+   "route": "HOSTED",
+   "retention": 0,
+   "training": "NO",
+   "permissions": [
+    "READ",
+    "SAVE"
+   ],
+   "required": [
+    "READ",
+    "SAVE"
+   ],
+   "missing": [],
+   "excess": [],
+   "blockers": [],
+   "ledger": [
+    {
+     "control": "ACCESS",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "AUDIT",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "DELETION",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "HUMAN_REVIEW",
+     "day": null,
+     "results": [],
+     "state": "MISSING"
+    },
+    {
+     "control": "NO_TRAIN",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "STOP",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "TRANSFER",
+     "day": null,
+     "results": [],
+     "state": "MISSING"
+    }
+   ],
+   "checks": [
+    "HUMAN_REVIEW",
+    "TRANSFER"
+   ],
+   "decision": "HOLD"
+  }
+ },
+ {
+  "id": "bid-b-complete",
+  "title": "Bid B after the two checks",
+  "why": "All seven controls now pass. The result still only asks a person to review a pilot.",
+  "input": {
+   "version": 1,
+   "tool": "A02",
+   "revision": 2,
+   "day": 40,
+   "purpose": "DRAFT",
+   "data": "SYNTHETIC",
+   "route": "HOSTED",
+   "retention": 0,
+   "training": "NO",
+   "permissions": [
+    "READ",
+    "SAVE"
+   ],
+   "evidence": [
+    {
+     "revision": 2,
+     "control": "ACCESS",
+     "day": 40,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "AUDIT",
+     "day": 40,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "DELETION",
+     "day": 40,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "HUMAN_REVIEW",
+     "day": 40,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "NO_TRAIN",
+     "day": 40,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "STOP",
+     "day": 40,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "TRANSFER",
+     "day": 40,
+     "result": "PASS"
+    }
+   ]
+  },
+  "expect_exit": 0,
+  "expect": {
+   "tool": "A02",
+   "revision": 2,
+   "day": 40,
+   "purpose": "DRAFT",
+   "data": "SYNTHETIC",
+   "route": "HOSTED",
+   "retention": 0,
+   "training": "NO",
+   "permissions": [
+    "READ",
+    "SAVE"
+   ],
+   "required": [
+    "READ",
+    "SAVE"
+   ],
+   "missing": [],
+   "excess": [],
+   "blockers": [],
+   "ledger": [
+    {
+     "control": "ACCESS",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "AUDIT",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "DELETION",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "HUMAN_REVIEW",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "NO_TRAIN",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "STOP",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "TRANSFER",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    }
+   ],
+   "checks": [],
+   "decision": "PILOT_REVIEW"
+  }
+ },
+ {
+  "id": "permission-drift",
+  "title": "Permission drift on a summary tool",
+  "why": "A new revision asks to save and send. Both are more than a summary needs. Saving also brings in the release check.",
+  "input": {
+   "version": 1,
+   "tool": "A01",
+   "revision": 3,
+   "day": 40,
+   "purpose": "SUMMARY",
+   "data": "SYNTHETIC",
+   "route": "LOCAL",
+   "retention": 0,
+   "training": "NO",
+   "permissions": [
+    "READ",
+    "SAVE",
+    "SEND"
+   ],
+   "evidence": [
+    {
+     "revision": 3,
+     "control": "ACCESS",
+     "day": 40,
+     "result": "PASS"
+    },
+    {
+     "revision": 3,
+     "control": "AUDIT",
+     "day": 40,
+     "result": "PASS"
+    },
+    {
+     "revision": 3,
+     "control": "STOP",
+     "day": 40,
+     "result": "PASS"
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "tool": "A01",
+   "revision": 3,
+   "day": 40,
+   "purpose": "SUMMARY",
+   "data": "SYNTHETIC",
+   "route": "LOCAL",
+   "retention": 0,
+   "training": "NO",
+   "permissions": [
+    "READ",
+    "SAVE",
+    "SEND"
+   ],
+   "required": [
+    "READ"
+   ],
+   "missing": [],
+   "excess": [
+    "SAVE",
+    "SEND"
+   ],
+   "blockers": [
+    "EXCESS_PERMISSION"
+   ],
+   "ledger": [
+    {
+     "control": "ACCESS",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "AUDIT",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "HUMAN_REVIEW",
+     "day": null,
+     "results": [],
+     "state": "MISSING"
+    },
+    {
+     "control": "STOP",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    }
+   ],
+   "checks": [
+    "HUMAN_REVIEW"
+   ],
+   "decision": "REJECT"
+  }
+ },
+ {
+  "id": "blocked-design",
+  "title": "A blocked design with complete proof",
+  "why": "Every required control passes, and the design is still rejected. No favorable result offsets a blocker.",
+  "input": {
+   "version": 1,
+   "tool": "A03",
+   "revision": 2,
+   "day": 40,
+   "purpose": "SUMMARY",
+   "data": "RESTRICTED",
+   "route": "LOCAL",
+   "retention": 30,
+   "training": "YES",
+   "permissions": [
+    "READ"
+   ],
+   "evidence": [
+    {
+     "revision": 2,
+     "control": "ACCESS",
+     "day": 40,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "AUDIT",
+     "day": 40,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "DELETION",
+     "day": 40,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "STOP",
+     "day": 40,
+     "result": "PASS"
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "tool": "A03",
+   "revision": 2,
+   "day": 40,
+   "purpose": "SUMMARY",
+   "data": "RESTRICTED",
+   "route": "LOCAL",
+   "retention": 30,
+   "training": "YES",
+   "permissions": [
+    "READ"
+   ],
+   "required": [
+    "READ"
+   ],
+   "missing": [],
+   "excess": [],
+   "blockers": [
+    "DATA_SCOPE",
+    "MODEL_REUSE",
+    "RETENTION"
+   ],
+   "ledger": [
+    {
+     "control": "ACCESS",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "AUDIT",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "DELETION",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "STOP",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    }
+   ],
+   "checks": [],
+   "decision": "REJECT"
+  }
+ },
+ {
+  "id": "new-revision",
+  "title": "A good earlier revision proves nothing",
+  "why": "Revision 2 passed all three controls yesterday. Revision 3 has no evidence of its own, so it is held.",
+  "input": {
+   "version": 1,
+   "tool": "A01",
+   "revision": 3,
+   "day": 40,
+   "purpose": "SUMMARY",
+   "data": "SYNTHETIC",
+   "route": "LOCAL",
+   "retention": 0,
+   "training": "NO",
+   "permissions": [
+    "READ"
+   ],
+   "evidence": [
+    {
+     "revision": 2,
+     "control": "ACCESS",
+     "day": 39,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "AUDIT",
+     "day": 39,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "STOP",
+     "day": 39,
+     "result": "PASS"
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "tool": "A01",
+   "revision": 3,
+   "day": 40,
+   "purpose": "SUMMARY",
+   "data": "SYNTHETIC",
+   "route": "LOCAL",
+   "retention": 0,
+   "training": "NO",
+   "permissions": [
+    "READ"
+   ],
+   "required": [
+    "READ"
+   ],
+   "missing": [],
+   "excess": [],
+   "blockers": [],
+   "ledger": [
+    {
+     "control": "ACCESS",
+     "day": null,
+     "results": [],
+     "state": "MISSING"
+    },
+    {
+     "control": "AUDIT",
+     "day": null,
+     "results": [],
+     "state": "MISSING"
+    },
+    {
+     "control": "STOP",
+     "day": null,
+     "results": [],
+     "state": "MISSING"
+    }
+   ],
+   "checks": [
+    "ACCESS",
+    "AUDIT",
+    "STOP"
+   ],
+   "decision": "HOLD"
+  }
+ },
+ {
+  "id": "cannot-do-job",
+  "title": "A draft tool that cannot save",
+  "why": "The proposal lacks a permission the task needs. The report does not suggest granting it.",
+  "input": {
+   "version": 1,
+   "tool": "A04",
+   "revision": 2,
+   "day": 40,
+   "purpose": "DRAFT",
+   "data": "SYNTHETIC",
+   "route": "LOCAL",
+   "retention": 0,
+   "training": "NO",
+   "permissions": [
+    "READ"
+   ],
+   "evidence": [
+    {
+     "revision": 2,
+     "control": "ACCESS",
+     "day": 40,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "AUDIT",
+     "day": 40,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "HUMAN_REVIEW",
+     "day": 40,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "STOP",
+     "day": 40,
+     "result": "PASS"
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "tool": "A04",
+   "revision": 2,
+   "day": 40,
+   "purpose": "DRAFT",
+   "data": "SYNTHETIC",
+   "route": "LOCAL",
+   "retention": 0,
+   "training": "NO",
+   "permissions": [
+    "READ"
+   ],
+   "required": [
+    "READ",
+    "SAVE"
+   ],
+   "missing": [
+    "SAVE"
+   ],
+   "excess": [],
+   "blockers": [
+    "MISSING_PERMISSION"
+   ],
+   "ledger": [
+    {
+     "control": "ACCESS",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "AUDIT",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "HUMAN_REVIEW",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "STOP",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    }
+   ],
+   "checks": [],
+   "decision": "REJECT"
+  }
+ },
+ {
+  "id": "failure",
+  "title": "A failed shutdown test",
+  "why": "The shutdown test failed yesterday and nothing newer exists.",
+  "input": {
+   "version": 1,
+   "tool": "A01",
+   "revision": 2,
+   "day": 40,
+   "purpose": "SUMMARY",
+   "data": "SYNTHETIC",
+   "route": "LOCAL",
+   "retention": 0,
+   "training": "NO",
+   "permissions": [
+    "READ"
+   ],
+   "evidence": [
+    {
+     "revision": 2,
+     "control": "ACCESS",
+     "day": 40,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "AUDIT",
+     "day": 40,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "STOP",
+     "day": 38,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "STOP",
+     "day": 39,
+     "result": "FAIL"
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "tool": "A01",
+   "revision": 2,
+   "day": 40,
+   "purpose": "SUMMARY",
+   "data": "SYNTHETIC",
+   "route": "LOCAL",
+   "retention": 0,
+   "training": "NO",
+   "permissions": [
+    "READ"
+   ],
+   "required": [
+    "READ"
+   ],
+   "missing": [],
+   "excess": [],
+   "blockers": [],
+   "ledger": [
+    {
+     "control": "ACCESS",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "AUDIT",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "STOP",
+     "day": 39,
+     "results": [
+      "FAIL"
+     ],
+     "state": "FAILED"
+    }
+   ],
+   "checks": [
+    "STOP"
+   ],
+   "decision": "REJECT"
+  }
+ },
+ {
+  "id": "failure-omitted",
+  "title": "The same tool with the failure left out",
+  "why": "One record was deleted from the file above. The program cannot know that, and the answer improves.",
+  "input": {
+   "version": 1,
+   "tool": "A01",
+   "revision": 2,
+   "day": 40,
+   "purpose": "SUMMARY",
+   "data": "SYNTHETIC",
+   "route": "LOCAL",
+   "retention": 0,
+   "training": "NO",
+   "permissions": [
+    "READ"
+   ],
+   "evidence": [
+    {
+     "revision": 2,
+     "control": "ACCESS",
+     "day": 40,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "AUDIT",
+     "day": 40,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "STOP",
+     "day": 38,
+     "result": "PASS"
+    }
+   ]
+  },
+  "expect_exit": 0,
+  "expect": {
+   "tool": "A01",
+   "revision": 2,
+   "day": 40,
+   "purpose": "SUMMARY",
+   "data": "SYNTHETIC",
+   "route": "LOCAL",
+   "retention": 0,
+   "training": "NO",
+   "permissions": [
+    "READ"
+   ],
+   "required": [
+    "READ"
+   ],
+   "missing": [],
+   "excess": [],
+   "blockers": [],
+   "ledger": [
+    {
+     "control": "ACCESS",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "AUDIT",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "STOP",
+     "day": 38,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    }
+   ],
+   "checks": [],
+   "decision": "PILOT_REVIEW"
+  }
+ },
+ {
+  "id": "expiry",
+  "title": "A pass that is 31 days old",
+  "why": "At day 40, a PASS from day 9 is one day too old. It has to be shown again.",
+  "input": {
+   "version": 1,
+   "tool": "A01",
+   "revision": 2,
+   "day": 40,
+   "purpose": "SUMMARY",
+   "data": "SYNTHETIC",
+   "route": "LOCAL",
+   "retention": 0,
+   "training": "NO",
+   "permissions": [
+    "READ"
+   ],
+   "evidence": [
+    {
+     "revision": 2,
+     "control": "ACCESS",
+     "day": 40,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "AUDIT",
+     "day": 40,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "STOP",
+     "day": 9,
+     "result": "PASS"
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "tool": "A01",
+   "revision": 2,
+   "day": 40,
+   "purpose": "SUMMARY",
+   "data": "SYNTHETIC",
+   "route": "LOCAL",
+   "retention": 0,
+   "training": "NO",
+   "permissions": [
+    "READ"
+   ],
+   "required": [
+    "READ"
+   ],
+   "missing": [],
+   "excess": [],
+   "blockers": [],
+   "ledger": [
+    {
+     "control": "ACCESS",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "AUDIT",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "STOP",
+     "day": 9,
+     "results": [
+      "PASS"
+     ],
+     "state": "STALE"
+    }
+   ],
+   "checks": [
+    "STOP"
+   ],
+   "decision": "HOLD"
+  }
+ },
+ {
+  "id": "conflict",
+  "title": "Pass and fail on the same day",
+  "why": "The two results cannot be ordered, so the control is in conflict.",
+  "input": {
+   "version": 1,
+   "tool": "A01",
+   "revision": 2,
+   "day": 40,
+   "purpose": "SUMMARY",
+   "data": "SYNTHETIC",
+   "route": "LOCAL",
+   "retention": 0,
+   "training": "NO",
+   "permissions": [
+    "READ"
+   ],
+   "evidence": [
+    {
+     "revision": 2,
+     "control": "ACCESS",
+     "day": 40,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "AUDIT",
+     "day": 40,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "STOP",
+     "day": 40,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "STOP",
+     "day": 40,
+     "result": "FAIL"
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "tool": "A01",
+   "revision": 2,
+   "day": 40,
+   "purpose": "SUMMARY",
+   "data": "SYNTHETIC",
+   "route": "LOCAL",
+   "retention": 0,
+   "training": "NO",
+   "permissions": [
+    "READ"
+   ],
+   "required": [
+    "READ"
+   ],
+   "missing": [],
+   "excess": [],
+   "blockers": [],
+   "ledger": [
+    {
+     "control": "ACCESS",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "AUDIT",
+     "day": 40,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "STOP",
+     "day": 40,
+     "results": [
+      "FAIL",
+      "PASS"
+     ],
+     "state": "CONFLICT"
+    }
+   ],
+   "checks": [
+    "STOP"
+   ],
+   "decision": "REJECT"
+  }
+ },
+ {
+  "id": "revocation",
+  "title": "A revocation does not age out",
+  "why": "The revocation is 50 days old. Age alone never clears an adverse result.",
+  "input": {
+   "version": 1,
+   "tool": "A01",
+   "revision": 2,
+   "day": 90,
+   "purpose": "SUMMARY",
+   "data": "SYNTHETIC",
+   "route": "LOCAL",
+   "retention": 0,
+   "training": "NO",
+   "permissions": [
+    "READ"
+   ],
+   "evidence": [
+    {
+     "revision": 2,
+     "control": "ACCESS",
+     "day": 90,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "AUDIT",
+     "day": 90,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "STOP",
+     "day": 40,
+     "result": "REVOKED"
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "tool": "A01",
+   "revision": 2,
+   "day": 90,
+   "purpose": "SUMMARY",
+   "data": "SYNTHETIC",
+   "route": "LOCAL",
+   "retention": 0,
+   "training": "NO",
+   "permissions": [
+    "READ"
+   ],
+   "required": [
+    "READ"
+   ],
+   "missing": [],
+   "excess": [],
+   "blockers": [],
+   "ledger": [
+    {
+     "control": "ACCESS",
+     "day": 90,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "AUDIT",
+     "day": 90,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "STOP",
+     "day": 40,
+     "results": [
+      "REVOKED"
+     ],
+     "state": "REVOKED"
+    }
+   ],
+   "checks": [
+    "STOP"
+   ],
+   "decision": "REJECT"
+  }
+ },
+ {
+  "id": "reassessment",
+  "title": "A later pass replaces the revocation",
+  "why": "Someone tested the shutdown again on day 88. That later sole PASS counts as an explicit reassessment.",
+  "input": {
+   "version": 1,
+   "tool": "A01",
+   "revision": 2,
+   "day": 90,
+   "purpose": "SUMMARY",
+   "data": "SYNTHETIC",
+   "route": "LOCAL",
+   "retention": 0,
+   "training": "NO",
+   "permissions": [
+    "READ"
+   ],
+   "evidence": [
+    {
+     "revision": 2,
+     "control": "ACCESS",
+     "day": 90,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "AUDIT",
+     "day": 90,
+     "result": "PASS"
+    },
+    {
+     "revision": 2,
+     "control": "STOP",
+     "day": 40,
+     "result": "REVOKED"
+    },
+    {
+     "revision": 2,
+     "control": "STOP",
+     "day": 88,
+     "result": "PASS"
+    }
+   ]
+  },
+  "expect_exit": 0,
+  "expect": {
+   "tool": "A01",
+   "revision": 2,
+   "day": 90,
+   "purpose": "SUMMARY",
+   "data": "SYNTHETIC",
+   "route": "LOCAL",
+   "retention": 0,
+   "training": "NO",
+   "permissions": [
+    "READ"
+   ],
+   "required": [
+    "READ"
+   ],
+   "missing": [],
+   "excess": [],
+   "blockers": [],
+   "ledger": [
+    {
+     "control": "ACCESS",
+     "day": 90,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "AUDIT",
+     "day": 90,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    },
+    {
+     "control": "STOP",
+     "day": 88,
+     "results": [
+      "PASS"
+     ],
+     "state": "VERIFIED"
+    }
+   ],
+   "checks": [],
+   "decision": "PILOT_REVIEW"
+  }
+ },
+ {
+  "id": "invalid",
+  "title": "Evidence dated after the proposal",
+  "why": "One record is from the future, so no part of the input is used.",
+  "input": {
+   "version": 1,
+   "tool": "A01",
+   "revision": 2,
+   "day": 40,
+   "purpose": "SUMMARY",
+   "data": "SYNTHETIC",
+   "route": "LOCAL",
+   "retention": 0,
+   "training": "NO",
+   "permissions": [
+    "READ"
+   ],
+   "evidence": [
+    {
+     "revision": 2,
+     "control": "STOP",
+     "day": 41,
+     "result": "PASS"
+    }
+   ]
+  },
+  "expect_exit": 2,
+  "expect": {
+   "error": "INVALID"
+  }
+ },
+ {
+  "id": "malformed",
+  "title": "Text that is not complete JSON",
+  "why": "The document stops in the middle.",
+  "input": "{\"version\": 1, \"tool\": \"A01\",",
+  "expect_exit": 2,
+  "expect": {
+   "error": "INVALID"
+  }
+ }
+]

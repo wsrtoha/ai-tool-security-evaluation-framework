@@ -1,0 +1,7 @@
+{"version": 1, "tool": "A02", "revision": 2, "day": 40, "purpose": "DRAFT", "data": "SYNTHETIC", "route": "HOSTED", "retention": 0, "training": "NO", "permissions": ["READ", "SAVE"], "evidence": [
+  {"revision": 2, "control": "ACCESS", "day": 40, "result": "PASS"},
+  {"revision": 2, "control": "AUDIT", "day": 40, "result": "PASS"},
+  {"revision": 2, "control": "DELETION", "day": 40, "result": "PASS"},
+  {"revision": 2, "control": "NO_TRAIN", "day": 40, "result": "PASS"},
+  {"revision": 2, "control": "STOP", "day": 40, "result": "PASS"}
+]}

@@ -1,0 +1,12 @@
+flowchart LR
+    input["one proposal as JSON"] --> parse["parse: strict JSON, 16384 bytes"]
+    parse --> validate["validate: exact fields and limits"]
+    validate --> scope["scope: permissions and blockers"]
+    validate --> controls["controls: which evidence applies"]
+    validate --> ledger["ledger: latest day of the current revision"]
+    controls --> ledger
+    scope --> decision["decision: REJECT, HOLD or PILOT_REVIEW"]
+    ledger --> decision
+    decision --> person["report for a human reviewer"]
+    parse -->|refused| invalid["INVALID, exit 2"]
+    validate -->|refused| invalid
